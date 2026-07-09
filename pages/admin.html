@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THRIFTLY • Dashboard Admin</title>
+  <meta name="description" content="THRIFTLY - Panel Dashboard Admin untuk manajemen produk, artikel, pengguna, dan transaksi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <!-- Chart.js untuk visualisasi data/grafik transaksi -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-page="admin" class="admin-body">
+
+  <!-- ==================== VIEW 1: LOGIN PAGE ==================== -->
+  <div id="loginView" class="login-view">
+    <div class="login-card surface">
+      <div class="login-card__header">
+        <div class="brand"><span>THRIFTLY</span></div>
+        <h1>Portal Admin</h1>
+        <p class="small">Silakan masuk menggunakan kredensial admin Anda.</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="loginEmail">Email atau Username</label>
+          <input type="text" id="loginEmail" class="input" placeholder="admin" required value="admin" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Kata Sandi</label>
+          <input type="password" id="loginPassword" class="input" placeholder="••••••••" required value="admin" />
+        </div>
+        
+        <div class="login-alert danger" id="loginAlert" style="display: none;">
+          Username atau password salah!
+        </div>
+
+        <button type="submit" class="btn btn--primary login-btn">Masuk ke Dashboard</button>
+      </form>
+      <div class="login-card__footer">
+        <a href="../index.html" class="back-link">← Kembali ke Halaman Toko</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 2: ADMIN LAYOUT ==================== -->
+  <div id="adminView" class="admin-view" style="display: none;">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-brand">
+        <div class="brand"><span>THRIFTLY</span></div>
+        <span class="badge badge--gold">Admin Panel</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item is-active" data-tab="dashboard">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-tab="products">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Kelola Produk
+        </button>
+        <button class="nav-item" data-tab="articles">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Kelola Artikel
+        </button>
+        <button class="nav-item" data-tab="users">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Kelola Pengguna
+        </button>
+        <button class="nav-item" data-tab="transactions">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Kelola Transaksi
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-profile">
+          <div class="avatar" id="adminAvatar">A</div>
+          <div class="profile-info">
+            <strong id="adminName">Administrator</strong>
+            <span class="small text-muted">Super Admin</span>
+          </div>
+        </div>
+        <button class="btn btn--secondary btn--block logout-btn" id="logoutBtn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Keluar
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Container -->
+    <div class="admin-main">
+      <!-- Header -->
+      <header class="admin-header">
+        <div class="header-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumbs">
+            <span class="text-muted">Admin</span>
+            <span class="separator">/</span>
+            <span class="current-page" id="currentPageTitle">Dashboard</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <a href="../index.html" class="btn btn--secondary btn-sm home-btn" target="_blank">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Lihat Toko
+          </a>
+        </div>
+      </header>
+
+      <!-- Dynamic Content Area -->
+      <main class="admin-content" id="adminContent">
+        <!-- Rendered SPA content goes here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <div class="modal-overlay" id="modalOverlay" style="display: none;">
+    <!-- Modal Box (Content injected dynamically) -->
+    <div class="modal-box surface" id="modalBox">
+      <!-- Injected by JavaScript -->
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

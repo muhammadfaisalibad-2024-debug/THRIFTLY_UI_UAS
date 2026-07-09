@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THRIFTLY • Pembayaran</title>
+  <meta name="description" content="THRIFTLY - website thrift fashion modern minimalis untuk proyek UI workshop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-page="checkout" data-base="..">
+  <div id="site-header"></div>
+  <main>
+    
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <span class="kicker">Pembayaran</span>
+        <h1 style="font-size:clamp(2.1rem,4vw,3.6rem); margin-top:10px;">Checkout Pesanan</h1>
+        <p style="margin-top:12px;">Isi alamat pengiriman dan pilih metode pembayaran yang kamu inginkan.</p>
+      </div>
+    </div>
+
+    <div class="grid grid--2">
+      <form class="surface summary form-grid" id="checkoutForm">
+        <h3>Form Alamat</h3>
+        <div class="form-two">
+          <input class="input" name="nama" placeholder="Nama Lengkap" required>
+          <input class="input" name="telepon" placeholder="Nomor Telepon" required>
+        </div>
+        <input class="input" name="alamat" placeholder="Alamat Lengkap" required>
+        <div class="form-two">
+          <input class="input" name="kota" placeholder="Kota" required>
+          <input class="input" name="kode_pos" placeholder="Kode Pos" required>
+        </div>
+
+        <h3 style="margin-top:10px;">Metode Pembayaran</h3>
+        <div class="payments">
+          <label class="payment-option"><input type="radio" name="metode_pembayaran" value="Transfer Bank" checked> Transfer Bank</label>
+          <label class="payment-option"><input type="radio" name="metode_pembayaran" value="E-Wallet"> E-Wallet</label>
+          <label class="payment-option"><input type="radio" name="metode_pembayaran" value="COD"> COD</label>
+        </div>
+
+        <button class="btn btn--primary" type="submit">Buat Pesanan</button>
+      </form>
+
+      <aside class="surface summary">
+        <h3>Order Summary</h3>
+        <div id="checkoutSummary" style="margin-top:14px;"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

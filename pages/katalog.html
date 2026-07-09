@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THRIFTLY • Katalog Produk</title>
+  <meta name="description" content="THRIFTLY - website thrift fashion modern minimalis untuk proyek UI workshop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-page="catalog" data-base="..">
+  <div id="site-header"></div>
+  <main>
+    
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <span class="kicker">Katalog Produk</span>
+        <h1 style="font-size:clamp(2.1rem,4vw,3.6rem); margin-top:10px;">Produk Thrift Pilihan</h1>
+        <p style="max-width: 720px; margin-top:12px;">Cari produk berdasarkan nama atau kategori, lalu pilih item yang paling cocok dengan gaya kamu.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input class="input" id="searchProduct" type="search" placeholder="Cari Produk">
+      <select class="select" id="filterCategory">
+        <option value="Semua">Semua Kategori</option>
+        <option value="Atasan">Atasan</option>
+        <option value="Bawahan">Bawahan</option>
+        <option value="Outerwear">Outerwear</option>
+        <option value="Dress">Dress</option>
+        <option value="Aksesori">Aksesori</option>
+        <option value="Sepatu">Sepatu</option>
+      </select>
+      <select class="select">
+        <option>Urutkan: Terbaru</option>
+        <option>Harga Terendah</option>
+        <option>Harga Tertinggi</option>
+        <option>Rating Tertinggi</option>
+      </select>
+    </div>
+
+    <div class="product-grid" id="catalogGrid"></div>
+  </div>
+</section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

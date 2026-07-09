@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THRIFTLY • Arsip Artikel</title>
+  <meta name="description" content="THRIFTLY - website thrift fashion modern minimalis untuk proyek UI workshop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-page="article-archive" data-base="..">
+  <div id="site-header"></div>
+  <main>
+    
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <span class="kicker">Arsip Artikel</span>
+        <h1 style="font-size:clamp(2.1rem,4vw,3.6rem); margin-top:10px;">Arsip Artikel Fashion</h1>
+        <p style="margin-top:12px;">Cari artikel dan temukan inspirasi styling, panduan thrift, serta tips perawatan fashion.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input class="input" id="searchArticle" type="search" placeholder="Cari artikel">
+      <select class="select" id="filterArticleCategory">
+        <option value="Semua">Semua Kategori</option>
+        <option value="Panduan Thrift">Panduan Thrift</option>
+        <option value="Tips Styling">Tips Styling</option>
+        <option value="Perawatan Fashion">Perawatan Fashion</option>
+      </select>
+      <select class="select">
+        <option>Urutkan: Terbaru</option>
+        <option>Terpopuler</option>
+        <option>Artikel Pendek</option>
+      </select>
+    </div>
+
+    <div class="article-grid" id="articleGrid"></div>
+  </div>
+</section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
